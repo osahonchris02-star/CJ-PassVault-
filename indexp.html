@@ -1,0 +1,353 @@
+‎<!DOCTYPE html>
+‎<html lang="en">
+‎<head>
+‎    <meta charset="UTF-8">
+‎    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎    <title>SecureVault - Password Generator</title>
+‎    <style>
+‎        /* Global Styles */
+‎        body {
+‎            margin: 0;
+‎            padding: 0;
+‎            font-family: 'Orbitron', sans-serif; /* Futuristic font */
+‎            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+‎            color: #fff;
+‎            overflow-x: hidden;
+‎            transition: all 0.5s ease;
+‎        }
+‎
+‎        /* Welcome Page Styles */
+‎        #welcome-page {
+‎            display: flex;
+‎            flex-direction: column;
+‎            align-items: center;
+‎            justify-content: center;
+‎            height: 100vh;
+‎            text-align: center;
+‎            animation: fadeIn 1.5s ease-in-out;
+‎        }
+‎
+‎        #welcome-page h1 {
+‎            font-size: 3em;
+‎            text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+‎            animation: glow 2s infinite alternate;
+‎        }
+‎
+‎        #start-button {
+‎            padding: 15px 30px;
+‎            font-size: 1.2em;
+‎            background: linear-gradient(45deg, #00ffcc, #ff00ff);
+‎            border: none;
+‎            border-radius: 50px;
+‎            color: #000;
+‎            cursor: pointer;
+‎            box-shadow: 0 0 15px #00ffcc;
+‎            transition: transform 0.3s, box-shadow 0.3s;
+‎        }
+‎
+‎        #start-button:hover {
+‎            transform: scale(1.1);
+‎            box-shadow: 0 0 25px #ff00ff;
+‎        }
+‎
+‎        /* Main Content Styles */
+‎        #main-content {
+‎            display: none;
+‎            padding: 20px;
+‎            max-width: 1200px;
+‎            margin: 0 auto;
+‎        }
+‎
+‎        header {
+‎            text-align: center;
+‎            margin-bottom: 40px;
+‎        }
+‎
+‎        header h1 {
+‎            font-size: 2.5em;
+‎            text-shadow: 0 0 10px #ff00ff;
+‎        }
+‎
+‎        /* Password Generator Section */
+‎        #generator-section {
+‎            background: rgba(255, 255, 255, 0.1);
+‎            padding: 20px;
+‎            border-radius: 15px;
+‎            box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+‎            margin-bottom: 40px;
+‎        }
+‎
+‎        #generator-section h2 {
+‎            text-align: center;
+‎            margin-bottom: 20px;
+‎        }
+‎
+‎        .form-group {
+‎            margin-bottom: 15px;
+‎        }
+‎
+‎        label {
+‎            display: block;
+‎            margin-bottom: 5px;
+‎        }
+‎
+‎        input[type="number"], input[type="text"], select {
+‎            width: 100%;
+‎            padding: 10px;
+‎            border: 1px solid #00ffcc;
+‎            border-radius: 5px;
+‎            background: rgba(0, 0, 0, 0.5);
+‎            color: #fff;
+‎        }
+‎
+‎        button {
+‎            padding: 10px 20px;
+‎            background: linear-gradient(45deg, #ff00ff, #00ffcc);
+‎            border: none;
+‎            border-radius: 5px;
+‎            color: #000;
+‎            cursor: pointer;
+‎            transition: transform 0.2s;
+‎        }
+‎
+‎        button:hover {
+‎            transform: scale(1.05);
+‎        }
+‎
+‎        #generated-password {
+‎            margin-top: 20px;
+‎            padding: 10px;
+‎            background: rgba(255, 255, 255, 0.2);
+‎            border-radius: 5px;
+‎            word-break: break-all;
+‎        }
+‎
+‎        /* Stored Passwords Section */
+‎        #storage-section {
+‎            background: rgba(255, 255, 255, 0.1);
+‎            padding: 20px;
+‎            border-radius: 15px;
+‎            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+‎        }
+‎
+‎        #storage-section h2 {
+‎            text-align: center;
+‎            margin-bottom: 20px;
+‎        }
+‎
+‎        #password-list {
+‎            list-style: none;
+‎            padding: 0;
+‎        }
+‎
+‎        #password-list li {
+‎            background: rgba(0, 0, 0, 0.5);
+‎            padding: 10px;
+‎            margin-bottom: 10px;
+‎            border-radius: 5px;
+‎            display: flex;
+‎            justify-content: space-between;
+‎            align-items: center;
+‎        }
+‎
+‎        #password-list li button {
+‎            background: linear-gradient(45deg, #ff0000, #ff9900);
+‎            margin-left: 10px;
+‎        }
+‎
+‎        /* Animations */
+‎        @keyframes fadeIn {
+‎            from { opacity: 0; transform: translateY(50px); }
+‎            to { opacity: 1; transform: translateY(0); }
+‎        }
+‎
+‎        @keyframes glow {
+‎            from { text-shadow: 0 0 10px #00ffcc; }
+‎            to { text-shadow: 0 0 20px #ff00ff; }
+‎        }
+‎
+‎        /* Responsive Design */
+‎        @media (max-width: 768px) {
+‎            #main-content {
+‎                padding: 10px;
+‎            }
+‎
+‎            header h1 {
+‎                font-size: 2em;
+‎            }
+‎        }
+‎    </style>
+‎    <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+‎</head>
+‎<body>
+‎    <!-- Welcome Page -->
+‎    <div id="welcome-page">
+‎        <h1>Welcome to SecureVault</h1>
+‎        <p>Your ultimate high-tech password generator and manager.</p>
+‎        <button id="start-button">Start Now</button>
+‎    </div>
+‎
+‎    <!-- Main Content -->
+‎    <div id="main-content">
+‎        <header>
+‎            <h1>SecureVault Password Manager</h1>
+‎            <p>Generate strong passwords and store them securely in your browser.</p>
+‎        </header>
+‎
+‎        <!-- Password Generator Section -->
+‎        <section id="generator-section">
+‎            <h2>Generate Password</h2>
+‎            <div class="form-group">
+‎                <label for="length">Password Length:</label>
+‎                <input type="number" id="length" min="8" max="50" value="12">
+‎            </div>
+‎            <div class="form-group">
+‎                <label>Include:</label>
+‎                <input type="checkbox" id="uppercase" checked> Uppercase Letters<br>
+‎                <input type="checkbox" id="lowercase" checked> Lowercase Letters<br>
+‎                <input type="checkbox" id="numbers" checked> Numbers<br>
+‎                <input type="checkbox" id="symbols" checked> Symbols
+‎            </div>
+‎            <button id="generate-btn">Generate Password</button>
+‎            <div id="generated-password"></div>
+‎            <div class="form-group" id="store-group" style="display: none; margin-top: 20px;">
+‎                <label for="account-name">Account/Website Name:</label>
+‎                <input type="text" id="account-name" placeholder="e.g., example.com">
+‎                <button id="store-btn">Store Password</button>
+‎            </div>
+‎        </section>
+‎
+‎        <!-- Stored Passwords Section -->
+‎        <section id="storage-section">
+‎            <h2>Stored Passwords</h2>
+‎            <ul id="password-list"></ul>
+‎            <button id="clear-all-btn">Clear All Passwords</button>
+‎        </section>
+‎    </div>
+‎
+‎    <script>
+‎        // Welcome Page Logic//
+‎        const welcomePage = document.getElementById('welcome-page');
+‎        const mainContent = document.getElementById('main-content');
+‎        const startButton = document.getElementById('start-button');
+‎
+‎        startButton.addEventListener('click', () => {
+‎            welcomePage.style.display = 'none';
+‎            mainContent.style.display = 'block';
+‎            loadStoredPasswords();
+‎        });
+‎
+‎        // Password Generator Logic
+‎        const generateBtn = document.getElementById('generate-btn');
+‎        const generatedPasswordDiv = document.getElementById('generated-password');
+‎        const storeGroup = document.getElementById('store-group');
+‎        const storeBtn = document.getElementById('store-btn');
+‎        const accountNameInput = document.getElementById('account-name');
+‎        const passwordList = document.getElementById('password-list');
+‎        const clearAllBtn = document.getElementById('clear-all-btn');
+‎
+‎        let currentPassword = '';
+‎
+‎        generateBtn.addEventListener('click', () => {
+‎            const length = parseInt(document.getElementById('length').value);
+‎            const uppercase = document.getElementById('uppercase').checked;
+‎            const lowercase = document.getElementById('lowercase').checked;
+‎            const numbers = document.getElementById('numbers').checked;
+‎            const symbols = document.getElementById('symbols').checked;
+‎
+‎            currentPassword = generatePassword(length, uppercase, lowercase, numbers, symbols);
+‎            generatedPasswordDiv.textContent = `Generated Password: ${currentPassword}`;
+‎            storeGroup.style.display = 'block';
+‎        });
+‎
+‎        function generatePassword(length, uppercase, lowercase, numbers, symbols) {
+‎            const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+‎            const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
+‎            const numberChars = '0123456789';
+‎            const symbolChars = '!@#$%^&*()_+[]{}|;:,.<>?';
+‎
+‎            let charSet = '';
+‎            if (uppercase) charSet += upperChars;
+‎            if (lowercase) charSet += lowerChars;
+‎            if (numbers) charSet += numberChars;
+‎            if (symbols) charSet += symbolChars;
+‎
+‎            if (charSet === '') return 'Please select at least one character type.';
+‎
+‎            let password = '';
+‎            for (let i = 0; i < length; i++) {
+‎                const randomIndex = Math.floor(Math.random() * charSet.length);
+‎                password += charSet[randomIndex];
+‎            }
+‎            return password;
+‎        }
+‎
+‎        // Storage Logic
+‎        storeBtn.addEventListener('click', () => {
+‎            const accountName = accountNameInput.value.trim();
+‎            if (accountName && currentPassword) {
+‎                savePassword(accountName, currentPassword);
+‎                accountNameInput.value = '';
+‎                currentPassword = '';
+‎                generatedPasswordDiv.textContent = '';
+‎                storeGroup.style.display = 'none';
+‎                loadStoredPasswords();
+‎            } else {
+‎                alert('Please provide an account name and generate a password.');
+‎            }
+‎        });
+‎
+‎        function savePassword(account, password) {
+‎            let passwords = JSON.parse(localStorage.getItem('passwords')) || [];
+‎            passwords.push({ account, password });
+‎            localStorage.setItem('passwords', JSON.stringify(passwords));
+‎        }
+‎
+‎        function loadStoredPasswords() {
+‎            passwordList.innerHTML = '';
+‎            let passwords = JSON.parse(localStorage.getItem('passwords')) || [];
+‎            passwords.forEach((item, index) => {
+‎                const li = document.createElement('li');
+‎                li.innerHTML = `<span>${item.account}: ${item.password}</span>
+‎                                <div>
+‎                                    <button onclick="copyPassword('${item.password}')">Copy</button>
+‎                                    <button onclick="deletePassword(${index})">Delete</button>
+‎                                </div>`;
+‎                passwordList.appendChild(li);
+‎            });
+‎        }
+‎
+‎        function deletePassword(index) {
+‎            let passwords = JSON.parse(localStorage.getItem('passwords')) || [];
+‎            passwords.splice(index, 1);
+‎            localStorage.setItem('passwords', JSON.stringify(passwords));
+‎            loadStoredPasswords();
+‎        }
+‎
+‎        function copyPassword(password) {
+‎            navigator.clipboard.writeText(password).then(() => {
+‎                alert('Password copied to clipboard!');
+‎            });
+‎        }
+‎
+‎        clearAllBtn.addEventListener('click', () => {
+‎            if (confirm('Are you sure you want to clear all stored passwords?')) {
+‎                localStorage.removeItem('passwords');
+‎                loadStoredPasswords();
+‎            }
+‎        });
+‎
+‎        // Additional Features: Dark Mode Toggle (as an example general feature)
+‎        const toggleDarkMode = () => {
+‎            document.body.style.background = document.body.style.background.includes('linear-gradient(135deg, #0f0c29') 
+‎                ? 'linear-gradient(135deg, #f0f0f0, #d9d9d9, #bfbfbf)' 
+‎                : 'linear-gradient(135deg, #0f0c29, #302b63, #24243e)';
+‎            document.body.style.color = document.body.style.color === 'rgb(255, 255, 255)' ? '#000' : '#fff';
+‎        };
+‎
+‎        // You can add a button for this in the header if needed
+‎        // For now, it's a function you can call or bind to an event
+‎    </script>
+‎</body>
+‎</html>
+‎
